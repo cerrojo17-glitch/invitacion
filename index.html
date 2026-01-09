@@ -9,22 +9,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <style>
-html{scroll-behavior:smooth}
-body{
-    margin:0;
-    background:#f2f1ef;
-    font-family:'Playfair Display',serif;
+/* =====================================================
+   BASE
+===================================================== */
+html {
+    scroll-behavior: smooth;
 }
 
-/* TARJETA */
-.tarjeta{
-    max-width:920px;
-    margin:20px auto;
-    padding:38px 28px;
-    border-radius:22px;
-    position:relative;
-    overflow:hidden;
-    box-shadow:0 14px 30px rgba(0,0,0,.15);
+body {
+    margin: 0;
+    background: #f2f1ef;
+    font-family: 'Playfair Display', serif;
+    color: #444;
+}
+
+/* =====================================================
+   TARJETA PRINCIPAL
+===================================================== */
+.tarjeta {
+    max-width: 920px;
+    margin: 20px auto;
+    padding: 38px 28px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 30px rgba(0,0,0,.15);
     background:
         repeating-linear-gradient(
             45deg,
@@ -36,173 +45,277 @@ body{
         #fff;
 }
 
-/* MARCA DE AGUA */
-.marca-agua{
-    position:absolute;
-    inset:0;
-    background:url("castillo-aquarella.jpeg") no-repeat center;
-    background-size:cover;
-    opacity:.04;
-    z-index:0;
-    pointer-events:none;
+/* =====================================================
+   MARCA DE AGUA
+===================================================== */
+.marca-agua {
+    position: absolute;
+    inset: 0;
+    background: url("castillo-aquarella.jpeg") no-repeat center;
+    background-size: cover;
+    opacity: .04;
+    z-index: 0;
+    pointer-events: none;
 }
 
-.contenido{position:relative;z-index:1}
-
-/* INVITACIÓN */
-.intro{text-align:center;margin-bottom:36px}
-.intro h1{
-    font-family:'Great Vibes',cursive;
-    font-size:48px;
-    color:#2f6f4e;
-}
-.intro p{
-    font-size:16px;
-    line-height:1.75;
-    color:#444;
+.contenido {
+    position: relative;
+    z-index: 1;
 }
 
-.btn{
-    display:inline-block;
-    margin-top:26px;
-    background:linear-gradient(135deg,#e8dccb,#f1e8da);
-    border:none;
-    padding:15px 32px;
-    border-radius:16px;
-    cursor:pointer;
-    font-size:16px;
-    box-shadow:0 10px 20px rgba(0,0,0,.18);
+/* =====================================================
+   INVITACIÓN
+===================================================== */
+.intro {
+    text-align: center;
+    margin-bottom: 36px;
 }
 
-/* MAPA */
-.mapa{
-    max-width:420px;
-    margin:40px auto 0;
-    text-align:center;
-}
-.mapa img{
-    width:100%;
-    border-radius:20px;
-    box-shadow:0 10px 22px rgba(0,0,0,.18);
+.intro h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #2f6f4e;
+    margin: 0 0 12px;
 }
 
-/* FORMULARIO */
-#formulario{display:none}
-.formulario{
-    max-width:620px;
-    margin:0 auto;
+.intro p {
+    font-size: 16px;
+    line-height: 1.75;
 }
 
-label{display:block;margin-top:22px;font-weight:600}
-
-input{
-    width:100%;
-    margin-top:8px;
-    padding:13px;
-    border-radius:12px;
-    border:1px solid #ccc;
-    background:rgba(255,255,255,.9);
+/* =====================================================
+   BOTONES
+===================================================== */
+.btn {
+    display: inline-block;
+    margin-top: 26px;
+    background: linear-gradient(135deg,#e8dccb,#f1e8da);
+    border: none;
+    padding: 15px 32px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,.18);
+    transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.radios{
-    display:flex;
-    gap:24px;
-    margin-top:8px;
+.btn:active {
+    transform: scale(.97);
+    box-shadow: 0 6px 14px rgba(0,0,0,.2);
 }
 
-/* PERSONAS */
-.persona{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-    margin-top:28px;
-    padding-top:20px;
-    border-top:1px solid #ddd;
-}
-.persona h4{
-    grid-column:1 / -1;
-    margin:0 0 6px 0;
+/* =====================================================
+   MAPA
+===================================================== */
+.mapa {
+    max-width: 420px;
+    margin: 40px auto 0;
+    text-align: center;
 }
 
-/* ALERGIAS */
-.alergias{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px 14px;
-}
-.alergias label{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-weight:normal;
+.mapa img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.18);
 }
 
-/* BOTÓN FORM */
-.formulario .btn{
-    display:block;
-    margin:40px auto 0 auto;
+/* =====================================================
+   FORMULARIO
+===================================================== */
+#formulario {
+    display: none;
 }
 
-/* GRACIAS */
-.gracias{
-    display:none;
-    text-align:center;
-    padding:60px 20px;
-}
-.castillo-final{
-    max-width:520px;
-    width:100%;
-    margin:0 auto 28px;
-    opacity:0;
-    transform:translateY(60px);
-    animation:subir 2.2s ease forwards;
-}
-@keyframes subir{to{opacity:1;transform:translateY(0)}}
-
-.gracias h2{
-    font-family:'Great Vibes',cursive;
-    font-size:42px;
-    color:#2f6f4e;
-}
-.mensaje-gracias{
-    font-family:'Cormorant Garamond',serif;
-    font-style:italic;
-    font-size:17px;
-    color:#555;
-    margin-bottom:28px;
+.formulario {
+    max-width: 620px;
+    margin: 0 auto;
 }
 
-/* PIE */
-.pie{
-    margin-top:44px;
-    text-align:center;
+.formulario > label {
+    display: block;
+    margin-top: 22px;
+    font-weight: 600;
 }
-.qr-mini{
-    display:flex;
-    justify-content:center;
-    gap:28px;
-    margin-bottom:16px;
+
+/* Inputs táctiles */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+    background: rgba(255,255,255,.95);
+    font-size: 16px;
 }
-.qr-mini img{
-    width:60px;
-    border-radius:10px;
+
+/* Radios */
+.radios {
+    display: flex;
+    gap: 28px;
+    margin-top: 10px;
 }
-.pie p{
-    font-size:13px;
-    line-height:1.6;
-    color:#444;
+
+.radios label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    cursor: pointer;
 }
+
+.radios input {
+    width: 20px;
+    height: 20px;
+}
+
+/* =====================================================
+   PERSONAS (Adultos / Niños)
+===================================================== */
 .persona {
-  background: rgba(255,255,255,0.85);
-  border-radius: 14px;
-  padding: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 26px;
+    padding: 18px;
+    border-top: 1px solid #ddd;
+    background: rgba(255,255,255,.85);
+    border-radius: 16px;
 }
 
-
-/* MÓVIL */
-@media(max-width:600px){
-    .persona{grid-template-columns:1fr}
+.persona h4 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 17px;
 }
+
+/* =====================================================
+   ALERGIAS
+===================================================== */
+.alergias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px 14px;
+}
+
+.alergias label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.alergias input {
+    width: 18px;
+    height: 18px;
+}
+
+/* =====================================================
+   BOTÓN EN FORMULARIO
+===================================================== */
+.formulario .btn {
+    display: block;
+    margin: 40px auto 0;
+}
+
+/* =====================================================
+   GRACIAS
+===================================================== */
+.gracias {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.castillo-final {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto 28px;
+    opacity: 0;
+    transform: translateY(60px);
+    animation: subir 2.2s ease forwards;
+}
+
+@keyframes subir {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gracias h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #2f6f4e;
+}
+
+.mensaje-gracias {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 28px;
+}
+
+/* =====================================================
+   PIE
+===================================================== */
+.pie {
+    margin-top: 44px;
+    text-align: center;
+}
+
+.qr-mini {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 16px;
+}
+
+.qr-mini img {
+    width: 60px;
+    border-radius: 10px;
+}
+
+.pie p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   MÓVIL (OPTIMIZADO TÁCTIL)
+===================================================== */
+@media (max-width: 600px) {
+
+    .tarjeta {
+        padding: 26px 18px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+
+    .persona {
+        grid-template-columns: 1fr;
+    }
+
+    .alergias {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 16px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        font-size: 17px;
+        padding: 16px;
+    }
+}
+
 </style>
 
 <script>
@@ -223,6 +336,8 @@ function actualizarAsistencia(){
   const asiste = document.querySelector('input[name="asiste"]:checked')?.value;
 
   if(asiste === "no"){
+    document.getElementById("num-adultos").value = "";
+    document.getElementById("num-ninos").value = "";
     document.getElementById("adultos-container").innerHTML = "";
     document.getElementById("ninos-container").innerHTML = "";
   }
@@ -262,36 +377,43 @@ function generarNinos(){
    BLOQUE PERSONA
 ================================ */
 function crearPersona(tipo, i){
+  const asiste = document.querySelector('input[name="asiste"]:checked')?.value;
+
   return `
   <div class="persona">
     <h4>${tipo} ${i}</h4>
 
     <div>
       <label>Nombre</label>
-      <input type="text" class="nombre">
+      <input type="text" class="nombre" required>
     </div>
 
-    <div class="alergias">
-      <label><input type="checkbox" value="Gluten"> Gluten</label>
-      <label><input type="checkbox" value="Lactosa"> Lactosa</label>
-      <label><input type="checkbox" value="Huevo"> Huevo</label>
-      <label><input type="checkbox" value="Frutos secos"> Frutos secos</label>
-      <label><input type="checkbox" value="Marisco"> Marisco</label>
-      <label><input type="checkbox" value="Otro"> Otro</label>
-    </div>
+    ${
+      asiste === "si"
+      ? `
+      <div class="alergias">
+        <label><input type="checkbox" value="Gluten"> Gluten</label>
+        <label><input type="checkbox" value="Lactosa"> Lactosa</label>
+        <label><input type="checkbox" value="Huevo"> Huevo</label>
+        <label><input type="checkbox" value="Frutos secos"> Frutos secos</label>
+        <label><input type="checkbox" value="Marisco"> Marisco</label>
+        <label><input type="checkbox" value="Otro"> Otro</label>
+      </div>
+      `
+      : ""
+    }
   </div>`;
 }
+
 
 /* ===============================
    ENVIAR FORMULARIO
 ================================ */
 function enviarFormulario(e){
-    
   e.preventDefault();
 
   const asiste = document.querySelector('input[name="asiste"]:checked')?.value || "";
 
-  /* ADULTOS */
   const adultos = [];
   const alergiasAdultos = [];
 
@@ -308,7 +430,6 @@ function enviarFormulario(e){
     alergiasAdultos.push(alergias);
   });
 
-  /* NIÑOS */
   const ninos = [];
   const alergiasNinos = [];
 
@@ -325,24 +446,20 @@ function enviarFormulario(e){
     alergiasNinos.push(alergias);
   });
 
-  /* FORM OCULTO (GOOGLE APPS SCRIPT) */
   const form = document.getElementById("googleForm");
 
   form.asiste.value = asiste;
-
   form.numAdultos.value = adultos.length;
   form.adultos.value = adultos.join(" | ");
   form.alergiasAdultos.value = alergiasAdultos.join(" | ");
-
   form.numNinos.value = ninos.length;
   form.ninos.value = ninos.join(" | ");
   form.alergiasNinos.value = alergiasNinos.join(" | ");
 
   form.submit();
 
-  /* GRACIAS */
   document.getElementById("nombre-gracias").textContent =
-    [...adultos, ...ninos].join(" y ") || "por avisarnos";
+    asiste === "no" ? "por avisarnos" : [...adultos, ...ninos].join(" y ");
 
   document.getElementById("mensaje-acompanar").style.display =
     asiste === "si" ? "block" : "none";
@@ -351,6 +468,7 @@ function enviarFormulario(e){
   document.getElementById("gracias").style.display = "block";
 }
 </script>
+
 
 </head>
 
@@ -373,34 +491,45 @@ function enviarFormulario(e){
 <div class="mapa"><img src="mapa.jpeg"></div>
 
 <form id="formulario" class="formulario">
+
     <label>¿Confirmas asistencia?</label>
     <div class="radios">
-       <label>
-  <input type="radio" name="asiste" value="si"
-         onchange="actualizarAsistencia(); generarAdultos(); generarNinos();">
-  Sí
-</label>
 
-<label>
-  <input type="radio" name="asiste" value="no"
-         onchange="actualizarAsistencia()">
-  No
-</label>
+        <!-- ✅ SOLO CAMBIA ESTO -->
+        <label>
+            <input type="radio" name="asiste" value="si"
+                   onchange="actualizarAsistencia()">
+            Sí
+        </label>
+
+        <label>
+            <input type="radio" name="asiste" value="no"
+                   onchange="actualizarAsistencia()">
+            No
+        </label>
     </div>
 
     <label>Número de adultos</label>
-    <input type="number" id="num-adultos" min="1" onchange="generarAdultos()">
+    <input
+        type="number"
+        id="num-adultos"
+        min="1"
+        oninput="generarAdultos()">
 
     <div id="adultos-container"></div>
 
     <label>Número de niños</label>
-    <input type="number" id="num-ninos" min="0" onchange="generarNinos()">
+    <input
+        type="number"
+        id="num-ninos"
+        min="0"
+        oninput="generarNinos()">
 
     <div id="ninos-container"></div>
 
     <button class="btn" type="button" onclick="enviarFormulario(event)">
-  Enviar confirmación
-</button>
+        Enviar confirmación
+    </button>
 
 </form>
 
@@ -425,6 +554,7 @@ function enviarFormulario(e){
 
 </div>
 </div>
+
 <form id="googleForm"
       action="https://script.google.com/macros/s/AKfycbyqUl0REqMGWXHip6aL3K8h-uetorcjeA-pKOWLwKqMA0gp9vOEUamoljGUpHAXAP3q/exec"
       method="POST"
